@@ -608,16 +608,16 @@ def main():
                 print("  - La playlist sea pública")
                 return 1
             
-        print(f"\n✓ Playlist encontrada: '{playlist['title']}'")
-        playlists = [playlist]
-        
-        # Determinar archivo de URLs
-        urls_file = None if args.no_urls else urls_path
-        
-        # Exportar
-        print(f"\nExportando a '{output_path}'...")
-        export_playlists(youtube, playlists, output_path, urls_file)
-        return 0
+            print(f"\n✓ Playlist encontrada: '{playlist['title']}'")
+            playlists = [playlist]
+            
+            # Determinar archivo de URLs
+            urls_file = None if args.no_urls else urls_path
+            
+            # Exportar
+            print(f"\nExportando a '{output_path}'...")
+            export_playlists(youtube, playlists, output_path, urls_file)
+            return 0
         
         # Modo: Listar playlists del canal
         if args.list:

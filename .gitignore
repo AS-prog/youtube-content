@@ -1,0 +1,138 @@
+# =============================================================================
+# EXCLUSIONES DE SEGURIDAD - NUNCA COMMITEAR ESTOS ARCHIVOS
+# =============================================================================
+
+# Tokens y credenciales de autenticación
+# Estos archivos contienen información sensible que podría comprometer tu cuenta
+token.json
+credentials.json
+
+# Archivos de exportación de playlists (contienen datos personales)
+playlists_export.json
+playlists_urls.txt
+*_export.json
+*_urls.txt
+context_engineering.json
+test_public_playlist.json
+python_playlist.json
+python_urls.txt
+malicious.json
+
+# Certificados y claves privadas
+*.pem
+*.key
+*.cert
+*.crt
+
+# Archivos de entorno con variables sensibles
+.env
+.env.local
+.env.*.local
+
+# =============================================================================
+# EXCLUSIONES DE PYTHON
+# =============================================================================
+
+# Cache de Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Distribución y empaquetado
+*.egg-info/
+dist/
+build/
+*.egg
+*.whl
+
+# =============================================================================
+# EXCLUSIONES DE UV / ENTORNO VIRTUAL
+# =============================================================================
+
+.venv/
+venv/
+ENV/
+env/
+
+# Lock files (opcional - incluir si quieres versionar dependencias exactas)
+# Descomenta la siguiente línea si NO quieres versionar uv.lock
+# uv.lock
+
+# =============================================================================
+# EXCLUSIONES DE IDEs Y EDITORES
+# =============================================================================
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# PyCharm / IntelliJ
+.idea/
+*.iml
+*.iws
+
+# Vim / Neovim
+*.swp
+*.swo
+*~
+.netrwhist
+
+# Emacs
+*~
+\#*\#
+.*~
+
+# =============================================================================
+# EXCLUSIONES DE SISTEMA OPERATIVO
+# =============================================================================
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+.nfs*
+
+# =============================================================================
+# ARCHIVOS TEMPORALES Y DE LOG
+# =============================================================================
+
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
+*.swp
+
+# =============================================================================
+# NOTAS IMPORTANTES
+# =============================================================================
+# 
+# SI ACCIDENTALMENTE COMMITEASTE UN ARCHIVO SENSIBLE:
+# 1. NO hagas revert del commit (el archivo seguiría en el historial)
+# 2. Usa: git filter-branch --force --index-filter \
+#        'git rm --cached --ignore-unmatch <archivo>' HEAD
+# 3. O mejor: usa git-filter-repo (más seguro)
+# 4. Revoca las credenciales expuestas inmediatamente
+# 5. Genera nuevas credenciales
+#
+# PARA VERIFICAR QUÉ SE INCLUIRÍA EN UN COMMIT:
+# git status
+# git diff --cached --name-only
+#
+# PARA VERIFICAR SI HAY CREDENCIALES EN EL HISTORIAL:
+# git log --all --full-history -- '*.json' '*.key' '*.pem'
+#
+# =============================================================================
